@@ -3,7 +3,7 @@
 # Contents
 
 * Building SolarPILOT
-  * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows/_edit)
+  * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   * Linux
 * Software Dependencies
 * Contributing
