@@ -3,9 +3,9 @@
 # Contents
 
 * Building SolarPILOT
-* * Windows
-+ Linux
+  * Windows
+  * Linux
 * Software Dependencies
 * Contributing
-+ Contribution policy
-+ General contributing steps
+  * Contribution policy
+  * General contributing steps
