@@ -14,11 +14,13 @@ If you are building a full desktop version of SolarPILOT, after setting up your 
 5. SolTrace
 6. SolarPILOT
 
-The WEX and SSC builds each include special standalone applications:
+The WEX, SSC, and SolTrace builds each include special standalone applications:
 
 - WEX: DView, LKscript.
 
 - SSC: SDKtool, TCSconsole, which include the LKscript. TCSconsole also includes DView.
+
+- SolTrace: SolTrace app.
 
 <table>
 <tr><th>Package</th><th>Required libraries</th><th>Dependencies</th></tr>
@@ -26,5 +28,5 @@ The WEX and SSC builds each include special standalone applications:
 <tr><td>WEX</td>wex, lkscript<td>wxWidgets, LK</td></tr>
 <tr><td>SSC</td><td>nlopt, shared</td><td>LK, WEX; GoogleTest</td></tr>
 <tr><td>SolTrace</td><td>coretrace</td><td>wxWidgets, LK, WEX</td></tr>
-<tr><td>SolarPILOT</td><td>All</td><td>wxWidgets, LK, WEX, </td></tr>
+<tr><td>SolarPILOT</td><td>All</td><td>wxWidgets, LK, WEX, SolTrace </td></tr>
 </table>
