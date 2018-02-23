@@ -1,7 +1,7 @@
 # SolarPILOT Contribution Policy  
 Version 1.0  
 
-The SolarPILOT team welcomes your contribution to the project. SolarPILOT is open source (comprised of two main repositories, SolarPILOT and SSC, and dependent on the NREL repos, LK, WEX, and SolTrace), and user contributions of code, documentation, or any other kind of contribution moves the project forward. The process for submitting contributions and obtaining approval is described below. If you contribute code, you agree that your contribution may be incorporated into SAM and made available under the SAM license on the internet or via other applicable means.  
+The SolarPILOT team welcomes your contribution to the project. SolarPILOT is open source (comprised of two main repositories, SolarPILOT and SSC, and dependent on the NREL repos, LK, WEX, and SolTrace), and user contributions of code, documentation, or any other kind of contribution moves the project forward. The process for submitting contributions and obtaining approval is described below. If you contribute code, you agree that your contribution may be incorporated into SolarPILOT and made available under the SolarPILOT license on the internet or via other applicable means.  
 
 Our open source software benefits greatly from the contributions of its user community. If the contribution that you propose is aligned with SolarPILOT’s goals and strategy, we would love to hear from you. The contribution process for SolarPILOT is composed of three steps:  
 
