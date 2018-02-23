@@ -23,10 +23,11 @@ The WEX, SSC, and SolTrace builds each include special standalone applications:
 - SolTrace: SolTrace app.
 
 <table>
-<tr><th>Package</th><th>Required libraries</th><th>Dependencies</th></tr>
+<tr><th>Package</th><th>Libraries used by SolarPILOT</th><th>Dependencies</th></tr>
 <tr><td>LK</td><td>All</td><td>wxWidgets</td></tr>
-<tr><td>WEX</td>wex, lkscript<td>wxWidgets, LK</td></tr>
+<tr><td>WEX</td><td>wex, lkscript<td>wxWidgets, LK</td></tr>
 <tr><td>SSC</td><td>nlopt, shared</td><td>LK, WEX; GoogleTest</td></tr>
 <tr><td>SolTrace</td><td>coretrace</td><td>wxWidgets, LK, WEX</td></tr>
 <tr><td>SolarPILOT</td><td>All</td><td>wxWidgets, LK, WEX, SolTrace </td></tr>
+<tr><td>SAM</td><td></td><td>wxWidgets, LK, WEX, SSC</td></tr>
 </table>
