@@ -65,13 +65,13 @@ The repositories required to build SolarPILOT are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/soltrace]]
 
-For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `soltrace` in a single parent folder called `spt_dev`. The build tools use the environment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
+For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `SolTrace` in a single parent folder called `spt_dev`. The build tools use the environment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
 ```
 spt_dev/lk
 spt_dev/wex
 spt_dev/ssc
-spt_dev/soltrace
+spt_dev/SolTrace
 ```
 
 ### 5. Set Environment Variables
@@ -132,11 +132,11 @@ For each of the four projects, use VS 2017 to open the solution file (.sln) and 
 3. `ssc/build_vs2017/ssc_vs2017.sln`
 4. `soltrace/coretrace/build_vs2017/coretracelib_vs2017.sln`
 
-The build order is important because of dependencies between the projects.
+The build order is important because of dependencies between the projects. 
 
 If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all four projects, and then make a modification to code in SSC, you only need to build SSC and SolarPILOT to build SolarPILOT with your changes.
 
-**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX or SsolarPILOT, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
+**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX, SolTrace, or SolarPILOT, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
 
 #### Step-by-step instructions for building SolarPILOT in VS 2017
 
