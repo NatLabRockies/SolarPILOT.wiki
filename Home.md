@@ -2,6 +2,7 @@
 
 # Contents
 
+* [Code Organization](https://github.com/NREL/SolarPILOT/wiki/organization)
 * Building SolarPILOT
   * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   * [Linux](https://github.com/NREL/SolarPILOT/wiki/build-linux)
