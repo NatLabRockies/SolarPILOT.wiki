@@ -82,7 +82,7 @@ The current linux Makefile assumes that you are cloning googletest into the same
 
 ## 4. Set Environment Variables
 
-Environment variables store values for programs and processes on your computer. The SAM build script use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
+Environment variables store values for programs and processes on your computer. The SolarPILOT build script use two environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
 
 <table>
 <tr>
@@ -91,13 +91,7 @@ Environment variables store values for programs and processes on your computer. 
 <tr>
 <td>GTEST</td><td>/path/to/googletest/googletest/</td>
 </tr><tr>
-<td>LKDIR</td><td>/path/to/lk/</td>
-</tr><tr>
-<td>WEXDIR</td><td>/path/to/wex</td> 
-</tr><tr>
-<td>SSCDIR</td><td>/path/to/ssc</td> 
-</tr><tr>
-<td>SAMNTDIR</td><td>/path/to/SAM</td> 
+<td>CORETRACEDIR</td><td>/path/to/SolTrace/coretrace</td> 
 </tr></table>
 
 ### Set environment variables in your .bashrc
@@ -109,27 +103,29 @@ And then in the file:
 
 ```
 export GTEST=/path/to/googletest/googletest
-export LKDIR=/path/to/lk
-export WEXDIR=/path/to/wex
-export SSCDIR=/path/to/ssc
-export SAMNTDIR=/path/to/SAM
+export CORETRACEDIR=/path/to/SolTrace/coretrace
 ```
 Finally, save and close the file and:
 
 `source $HOME/.bashrc`  
 
-## 5. Install LK, WEX, SSC, then SAM
+## 5. Install LK, WEX, SSC, SolTrace, then SolarPILOT
 
-1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
+1. SolarPILOT uses libraries from each of these projects, but not all libraries from all projects. The following steps build the minimum set of libraries required by SolarPILOT. Alternately, the `make` command in each case will build all of the libraries, but may require more time.
 
-2. For SAM, go to the `build_linux` folder, and then type:
+    a. For LK and WEX, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
 
-```
-make
-make package
-```
-You will be prompted for an installation folder at the end of the `make package` process.
+    b. Go to `/path/to/ssc/build_linux`. SolarPILOT uses only the `nlopt` and `shared` libraries for nonlinear optimization and weather file processing, respectively. The remaining libraries may be built for access to [SDKTool](https://sam.nrel.gov/sdk) or other core SAM functionality. To build only the required libraries, execute:
 
-## 6. Test the Build
+    ```
+make -f Makefile-nlopt
+make -f Makefile-shared
+    ```
+ 
+    c. Go to `/path/to/SolTrace/coretrace/build_linux` and call `make`. This builds the ray tracing engine that is used by SolarPILOT and, separately, by the SolTrace application. If you would like to subsequently build the [SolTrace app](https://www.nrel.gov/csp/soltrace.html), go to `/path/to/SolTrace/app/build_linux` and call `make'. (You can run the app from the deploy folder at `/path/to/SolTrace/app/deploy/linux_64/soltrace`.
 
-To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
+2. For SolarPILOT, go to the `build_linux` folder, and then call `make`.
+
+## 6. Run the application
+
+To run the app, go to the deploy folder at `/path/to/SolarPILOT/deploy/linux/` and run `./solarpilot'.
