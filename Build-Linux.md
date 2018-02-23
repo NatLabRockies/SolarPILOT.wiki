@@ -113,19 +113,19 @@ Finally, save and close the file and:
 
 1. SolarPILOT uses libraries from each of these projects, but not all libraries from all projects. The following steps build the minimum set of libraries required by SolarPILOT. Alternately, the `make` command in each case will build all of the libraries, but may require more time.
 
-    a. For LK and WEX, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
+    1. For LK and WEX, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
 
-    b. Go to `/path/to/ssc/build_linux`. SolarPILOT uses only the `nlopt` and `shared` libraries for nonlinear optimization and weather file processing, respectively. The remaining libraries may be built for access to [SDKTool](https://sam.nrel.gov/sdk) or other core SAM functionality. To build only the required libraries, execute:
+    2. Go to `/path/to/ssc/build_linux`. SolarPILOT uses only the `nlopt` and `shared` libraries for nonlinear optimization and weather file processing, respectively. The remaining libraries may be built for access to [SDKTool](https://sam.nrel.gov/sdk) or other core SAM functionality. To build only the required libraries, execute:
 
-    ```
-make -f Makefile-nlopt
-make -f Makefile-shared
-    ```
+        ```
+        make -f Makefile-nlopt
+        make -f Makefile-shared
+        ```
  
-    c. Go to `/path/to/SolTrace/coretrace/build_linux` and call `make`. This builds the ray tracing engine that is used by SolarPILOT and, separately, by the SolTrace application. If you would like to subsequently build the [SolTrace app](https://www.nrel.gov/csp/soltrace.html), go to `/path/to/SolTrace/app/build_linux` and call `make'. (You can run the app from the deploy folder at `/path/to/SolTrace/app/deploy/linux_64/soltrace`.
+    3. Go to `/path/to/SolTrace/coretrace/build_linux` and call `make`. This builds the ray tracing engine that is used by SolarPILOT and, separately, by the SolTrace application. If you would like to subsequently build the [SolTrace app](https://www.nrel.gov/csp/soltrace.html), go to `/path/to/SolTrace/app/build_linux` and call `make'. (You can run the app from the deploy folder at `/path/to/SolTrace/app/deploy/linux_64/soltrace`.
 
 2. For SolarPILOT, go to the `build_linux` folder, and then call `make`.
 
 ## 6. Run the application
 
-To run the app, go to the deploy folder at `/path/to/SolarPILOT/deploy/linux/` and run `./solarpilot'.
+To run the app, go to the deploy folder at `/path/to/SolarPILOT/deploy/linux/` and run `./solarpilot`.
