@@ -6,7 +6,7 @@
 * Building SolarPILOT
   * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   * [Linux](https://github.com/NREL/SolarPILOT/wiki/build-linux)
-* Software Dependencies
+* [Software Dependencies](https://github.com/NREL/SolarPILOT/wiki/Software-Dependencies)
 * Contributing
-  * Contribution policy
-  * General contributing steps
+  * [Contribution policy](https://github.com/NREL/SolarPILOT/blob/master/CONTRIBUTING.md)
+  * [General contributing steps]()
