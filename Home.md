@@ -2,7 +2,6 @@
 
 # Contents
 
-* [Code Organization](https://github.com/NREL/SolarPILOT/wiki/code-organization)
 * Building SolarPILOT
   * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   * [Linux](https://github.com/NREL/SolarPILOT/wiki/build-linux)
@@ -10,3 +9,4 @@
 * Contributing
   * [Contribution policy](https://github.com/NREL/SolarPILOT/wiki/Contribution-Policy)
   * [General contributing steps](https://github.com/NREL/SolarPILOT/blob/master/CONTRIBUTING.md)
+* [Code Organization](https://github.com/NREL/SolarPILOT/wiki/code-organization)
