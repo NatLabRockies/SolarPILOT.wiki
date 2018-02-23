@@ -1,4 +1,4 @@
-**SolarPILOT** is a cross-platform desktop application that performs layout, characterization and optimization of "power tower" or central receiver systems -- a form of concentrating solar power. 
+**SolarPILOT** is a cross-platform desktop application that performs layout, characterization and optimization of "power tower" or central receiver systems -- a form of concentrating solar power. The main website can be found [here](https://www.nrel.gov/csp/solarpilot.htm).
 
 # Contents
 
