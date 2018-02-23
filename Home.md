@@ -8,5 +8,5 @@
   * [Linux](https://github.com/NREL/SolarPILOT/wiki/build-linux)
 * [Software Dependencies](https://github.com/NREL/SolarPILOT/wiki/Software-Dependencies)
 * Contributing
-  * [Contribution policy](https://github.com/NREL/SolarPILOT/blob/master/CONTRIBUTING.md)
-  * [General contributing steps]()
+  * [Contribution policy]()
+  * [General contributing steps](https://github.com/NREL/SolarPILOT/blob/master/CONTRIBUTING.md)
