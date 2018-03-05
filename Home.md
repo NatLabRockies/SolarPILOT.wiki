@@ -10,3 +10,4 @@
   * [Contribution policy](https://github.com/NREL/SolarPILOT/wiki/Contribution-Policy)
   * [General contributing steps](https://github.com/NREL/SolarPILOT/blob/master/CONTRIBUTING.md)
 * [Code Organization](https://github.com/NREL/SolarPILOT/wiki/code-organization)
+* [New feature ideas](https://github.com/NREL/SolarPILOT/wiki/feature-ideas)
