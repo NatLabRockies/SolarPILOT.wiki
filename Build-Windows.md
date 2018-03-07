@@ -10,7 +10,7 @@ If you do not have VS 2017 installed on your computer, you can download it from 
 
 ### 2. Build wxWidgets 3.1.1
 
-SolarPILOT's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.0 from [[https://www.wxwidgets.org/downloads/]].
+SolarPILOT's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
 
 1. Start VS 2017.
 
@@ -22,7 +22,7 @@ SolarPILOT's user interface uses wxWidgets 3.1.1. You will need to download Wind
 
 If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu).
 
-If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.0/build/msw` folder, each containing several folders and a handful of `.pch` files:
+If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
 
 ```
 vc_mswu (release win32)
@@ -83,7 +83,7 @@ Environment variables store values for programs and processes on your computer. 
 <th>Name</th><th>Value (Folder Path)</th>
 </tr>
 <tr>
-<td>WXMSW3</td><td>wxWidgets 3.1.0</td>
+<td>WXMSW3</td><td>wxWidgets 3.1.1</td>
 </tr><tr>
 <td>GTEST</td><td>googletest/googletest (look for folder with LICENSE file)</td>
 </tr><tr>
@@ -111,8 +111,8 @@ Environment variables store values for programs and processes on your computer. 
 If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the `F:\SPT_dev` folder that contains:
 
 ```
-REM wxWidgets-3.1.0 installation folder
-setx WXMSW3 C:\wxWidgets-3.1.0
+REM wxWidgets-3.1.1 installation folder
+setx WXMSW3 C:\wxWidgets-3.1.1
 setx GTEST C:\googletest\googletest
 
 REM LK, WEX, SSC and SAM folders
