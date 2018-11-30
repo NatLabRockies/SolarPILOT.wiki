@@ -62,7 +62,7 @@ The repositories required to build SolarPILOT are:
 
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
-- [[https://github.com/nrel/ssc]]
+- [[https://github.com/mjwagner2/ssc/tree/solarpilot-develop]]
 - [[https://github.com/nrel/soltrace]]
 
 For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `SolTrace` in a single parent folder called `spt_dev`. The build tools use the environment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
