@@ -1,161 +1,187 @@
-# SolarPILOT Build Instructions for Windows
+These instructions are for setting up your computer to build the Windows version of SolarPILOT from the C++ code repositories. The entire setup process should take between one and two hours. Once your computer is set up, it should take several minutes to build SolarPILOT.
 
-These instructions are for building SolarPILOT for Windows with **Microsoft Visual Studio Community 2017** (VS 2017).
+## Overall Steps
 
-### 1. Install Visual Studio Community 2017
+1. Download and install Visual Studio Community 2019.
 
-If you have a different version of Visual Studio installed on your computer, you can install and run VS 2017 side-by-side with the other version.
+2. Download and build wxWidgets 3.1.1.
 
-If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
+3. Download and install CMake 3.16.
 
-### 2. Build wxWidgets 3.1.1
+4. Clone SolarPILOT repositories.
 
-SolarPILOT's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
+5. Set environment variables.
 
-1. Start VS 2017.
+6. Run CMake to generate SolarPILOT VS 2019 project files.
 
-2. Open the `build/msw/wx_vc14.sln` Visual Studio Solution file in the folder where you extracted the wxWidgets 3.1.1 files. There are project files for other versions of Visual Studio, so be sure to open the `vc14` file.
+7. Build SolarPILOT.
 
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+8. Test the build.
 
-**Note.** If you only plan to build SolarPILOT for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single release version to save time, for example, the Release configuration and 64-bit platform.
+## 1. Download and Install Visual Studio Community 2019
 
-If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu).
+If you do not have Visual Studio Community 2019 (VS 2019) installed on your computer, download it from [[https://www.visualstudio.com/downloads/]]. 
 
-If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
+Using VS 2019 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
+
+Run the installer and select the following three workloads: 
+
+* Desktop development with C++
+
+* Python development
+
+* Linux development with C++ (for CMake)
+
+If you have a different version of Visual Studio installed on your computer, you can install and run VS 2019 side-by-side with the other version.
+
+## 2. Download and Build wxWidgets 3.1.1
+
+SolarPILOT's user interface uses wxWidgets 3.1.1, which is not the latest version. The latest version of wxWidgets may or may not work with SolarPILOT. It is available at [[https://www.wxwidgets.org/downloads/]]. 
+
+1. Download the Windows source code either as a ZIP or 7Z file for Version 3.1.1 from [[https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1]], and extract the files to a folder, for example `c:\wxWidgets-3.1.1`.
+
+2. Start VS 2019 and open the `c:\wxWidgets-3.1.1\build\msw\wx_vc15.sln` solution file. There are project files for other versions of Visual Studio, so be sure to open the `vc15` file.
+
+3. Build x64 Debug and Release configurations: In the VS 2019 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+
+If the build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 10.0 for the Windows SDK.
+
+If the builds succeed, you should see a folder for each configuration you built in the `c:\wxWidgets-3.1.1\build\msw` folder, each containing several folders and a handful of `.pch` files:
 
 ```
-vc_mswu (release win32)
-vc_mswud (debug win32)
-vc_x64_mswu (release x64)
-vc_x64_mswud (debug x64)
+vc_x64_mswu
+vc_x64_mswud
 ```
 
-### 3. Build Google Test
+## 3. Download and Install CMake 3.16
 
-SolarPILOT's repositories contain dependencies on the Google Test framework [Google Test](https://github.com/google/googletest), which is a C++ unit-test framework.
+SolarPILOT uses CMake to automatically generate build files for Windows, Linux, and Mac.
 
-1. Clone Google Test: ```git clone https://github.com/google/googletest.git```
+1. Download and install CMake 3.16 from [[https://cmake.org/download/]] with the **Add CMake to the System Path for …** option selected.
 
-2. Start VS 2017.
+When the installation finishes, verify that CMake was added to the Windows system path.
 
-3. Open the `googletest/googletest/msvc/2010/gtest-md.sln` Visual Studio Solution file from the folder where you cloned Google Test. Accept any upgrades that Visual Studio does to the project.
+## 4. Clone SolarPILOT Code Repositories
 
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
-
-**Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
-
-If the builds succeed, you should see one or all of the following folders in the `googletest/googletest/msvc/2010/gtest-md` folder, each containing a `gtest.lib` and other build outputs:
-
-```
-Win32-Debug
-Win32-Release
-x64-Debug
-x64-Release
-```
-
-### 4. Clone or Download the Code Repositories
-
-If you plan to contribute code to the repositories, use GitHub to clone the repositories to your computer. If you want to build your own versions of the software without contributing code, or just want to examine the source code, you can either clone the repositories using GitHub, or download zip files of the repositories and extract them instead.
-
-The repositories required to build SolarPILOT are:
+The repositories required to build SAM are LK, WEX, SSC, and SAM:
 
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
-- [[https://github.com/mjwagner2/ssc]] then checkout branch ```solarpilot-develop```
 - [[https://github.com/nrel/soltrace]]
+- [[https://github.com/mjwagner2/ssc]]  (**check out the solarpilot-develop branch**)
+- [[https://github.com/nrel/solarpilot]]
 
-For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `SolTrace` in a single parent folder called `spt_dev`. The build tools use the environment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
+The latest code is in the Develop branch of each repository. If you are contributing code, you should work from this branch. To build a specific version of SolarPILOT, you can check out a tag for that version.  
+
+1. Create a parent folder to store the repositories, for example `...\solarpilot_dev`.
+
+2. Clone each repository into the parent folder. You will need to rename the 'ssc' folder to 'ssc-solarpilot'.
+
+    ```
+    ...\solarpilot_dev\lk
+    ...\solarpilot_dev\wex
+    ...\solarpilot_dev\ssc-solarpilot
+    ...\solarpilot_dev\soltrace
+    ...\solarpilot_dev\solarpilot
+    ```
+
+## 5. Set Environment Variables
+
+SolarPILOT's build tools use Windows environment variables to determine where the files it needs are stored on your computer.
+
+> **Note.** This step is only required the first time you build SolarPILOT, or if you move or rename repository folders.
+
+1. Close any open Command windows and Visual Studio if it is running.
+
+2. Open the Windows System Properties window, and on the **Advanced** tab, click **Environment Variables**.
+
+3. Under the user variables list, click **New**, and type values for the variable name and value for each item in the table below.
+
+    For example, if you put the LK repository in `c:\solarpilot_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "c:\solarpilot_dev\lk" (you do not need to type the quotes).
+
+   <table>
+   <tr><td>LKDIR</td><td>...\solarpilot_dev\lk</td></tr>
+    <tr><td>WEXDIR</td><td>...\solarpilot_dev\wex</td></tr>
+    <tr><td>SSCDIR</td><td>...\solarpilot_dev\ssc-solarpilot</td></tr>
+    <tr><td>CORETRACEDIR</td><td>...\solarpilot_dev\soltrace\coretrace</td></tr>
+    <tr><td>WXMSW3</td><td>...\wxWidgets-3.1.1</td></tr>
+   </table>
+   
+4. Close the System Properties window.
+
+## 7. Run CMake to Generate SolarPILOT VS 2019 Project Files
+
+> **Note.** This step is only required the first time you build SolarPILOT or if you have added or removed `.cpp` source files from the `CMakeLists.txt` file for LK, WEX, SSC, coretrace, or SolarPILOT.
+
+1. Use a text editor to create `CMakeLists.txt` in the SolarPILOT parent folder (`...\solarpilot_dev\CMakeLists.txt` in our example) with the following contents:
+
+    ```
+    cmake_minimum_required(VERSION 3.12)
+    Project(solarpilot_ui)
+    
+    add_subdirectory(lk)
+    add_subdirectory(wex)
+    add_subdirectory(ssc-solarpilot)
+    add_subdirectory(soltrace/coretrace)
+    add_subdirectory(solarpilot)
+    ```
+2. Create a folder named `build-solarpilot` in the SolarPILOT parent folder (`...\solarpilot_dev\build-solarpilot`). You should now have a directory structure for SolarPILOT that looks like this (for our example, this would be the contents of `...\solarpilot_dev`):
+
+    ```
+    build-solarpilot
+    lk
+    soltrace
+    solarpilot
+    ssc-solarpilot
+    wex
+    CMakeLists.txt
+    ```
+
+3. Open a command window, and go to the `build` folder you created above.
+
+4. Run the following CMake command:
 
 ```
-spt_dev/lk
-spt_dev/wex
-spt_dev/ssc
-spt_dev/SolTrace
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_tools=1 .. 
 ```
 
-### 5. Set Environment Variables
+When CMake finishes, you should see `...\build\solarpilot_ui.sln` file, with supporting files and a folder for each SolarPILOT repository in the build folder.
 
-Environment variables store values for programs and processes on your computer. SolarPILOT's build tools use six environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 2, 3, and 4.
+If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
-<table>
-<tr>
-<th>Name</th><th>Value (Folder Path)</th>
-</tr>
-<tr>
-<td>WXMSW3</td><td>wxWidgets 3.1.1</td>
-</tr><tr>
-<td>GTEST</td><td>googletest/googletest (look for folder with LICENSE file)</td>
-</tr><tr>
-<td>LKDIR</td><td>spt_dev/lk</td> 
-</tr><tr>
-<td>WEXDIR</td><td>spt_dev/wex</td> 
-</tr><tr>
-<td>SSCDIR</td><td>spt_dev/ssc</td> 
-</tr><tr>
-<td>CORETRACEDIR</td><td>spt_dev/soltrace/coretrace</td> 
-</tr></table>
-
-#### Set the environment variables by hand:
-
-1. If Visual Studio is running, close it.
-
-2. Use Windows to search for "Environment Variables," and open the System Properties window.
-
-3. On the **Advanced** tab, click **Environment Variables**. The Environment Variables window shows two lists, one for user variables and one for system variables.
-
-4. Under the user variables list, click **New**, and type values for the variable name and value. For example, if you put the LK repository in `F:\spt_dev\lk`, you would set the environment variable's name to "LKDIR" and its value to "F:\spt_dev\lk" (you do not need to type the quotes).
-
-#### Use a batch file to set the environment variables:
-
-If you build different branches of SAM on a regular basis, you can use a batch file to set environment variable values before you build each branch. For example, you could create a text file named `set_env.bat` in the `F:\SPT_dev` folder that contains:
+If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC, coretrace, or SAM repositories, go to the `...\solarpilot_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
 
 ```
-REM wxWidgets-3.1.1 installation folder
-setx WXMSW3 C:\wxWidgets-3.1.1
-setx GTEST C:\googletest\googletest
-
-REM LK, WEX, SSC and SAM folders
-setx LKDIR F:\spt_dev\my_branch\lk\
-setx WEXDIR F:\spt_dev\my_branch\wex\
-setx SSCDIR F:\spt_dev\my_branch\ssc\
-setx CORETRACEDIR F:\spt_dev\my_branch\soltrace\
+rmdir /Q/S build
+mkdir build
+cd build
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 .. 
 ```
-Then from a Command window, navigate to the `F:\spt_dev` folder, type `set_env` and press Enter to automatically create the variables and set their values.
 
-### 6. Build the projects
+5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\solarpilot_dev folder to ensure your code is formatted consistently with project standards.
 
-For each of the four projects, use VS 2017 to open the solution file (.sln) and build Debug and Release configurations for both 32-bit and 64-bit platforms (or for a single configuration and platform to save time) as you did for wxWidgets. Build the projects in the following order:
+## 8. Build SAM
 
-1. `lk/build_vs2017/lk_vc14.sln`
-2. `wex/build_vs2017/wex_vc14.sln`
-3. `ssc/build_vs2017/ssc_vs2017.sln`
-4. `soltrace/coretrace/build_vs2017/coretracelib_vs2017.sln`
+1. Start VS 2019 and open the `...\build\solarpilot_ui.sln` solution file.
 
-The build order is important because of dependencies between the projects. 
+2. On the **Build** menu, click **Batch Build** and then **Select All**.
 
-If you make changes to a project and are rebuilding it to compile your code, you can skip the preceding project if you did not change it. For example, if you build all four projects, and then make a modification to code in SSC, you only need to build SSC and SolarPILOT to build SolarPILOT with your changes.
+3. Click **Build**.
 
-**Note.** If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders. When building LK, WEX, SolTrace, or SolarPILOT, errors about missing `wx/<filename>.h` files may indicate that wxWidgets has not been built for the combination of configuration and platform that you are trying to build. For example, if you are building a debug/win32 version of LK and see the messages, you need to first build a debug/win32 version of wxWidgets.
+> **Notes**
+> 
+> * The executable files and libraries required to run SolarPILOT are in `...solarpilot_dev\solarpilot\deploy\x64`, not in the build folder.
+> 
+> * The files for LK, WEX, coretrace, and SSC are in the `...solarpilot_dev\build-solarpilot` folders for each repository, for example `solarpilot_dev\build\lk\Release`.
+> 
+> * LK, WEX, SSC, coretrace, and SolarPILOT each have their own repository in GitHub.com, so changes should be committed to each repository.
 
-#### Step-by-step instructions for building SolarPILOT in VS 2017
+## 9. Test the build
 
-1. On the **File** menu, click **Open**, **Project/Solution** to open the `.sln` file for the LK project.
+After you have built the project, test the build by starting SolarPILOT and generating a field layout.
 
-2. In the toolbar at the top of the Window, choose **Debug** and **Win32** to build the Debug configuration for the 32-bit platform. If you are building a single configuration and platform to save time, choose the Release configuation for your platform (Win32 or x64).
+1. Go to `...\solarpilot_dev\solarpilot\deploy\x64` and run `SolarPILOT.exe`.
 
-3. On the Build menu, click **Build Solution**, or press the F7 key.
+2. After SolarPILOT starts, click the **Field Layout** tab.
 
-4. The console at the bottom of the window shows you the status of the build. When the build finishes, you should see a message like "Build: 2 succeeded, 0 failed, 0 skipped." You can ignore warnings. Errors will prevent the build from succeeding.
-
-5. When the build is complete, repeat Steps 2-4 to build Debug and Release configurations for the Win32 and x64 platforms, or skip this step if you are making a single build.
-
-6. Close the solution, and open the next one (WEX, SSC, SolTrace), and repeat Steps 1-5 until you have built all four projects.
-
-### 6. Test the build
-
-After you have built the four projects, test the build by starting SAM and running a simulation.
-
-1. In the SolarPILOT folder, go to `deploy\win32` or `deploy\x64`, and run `solarpilot.exe`.
-
-2. After SolarPILOT starts, click the Layout Simulation tab and the **Simulate** button near the top of the page. SolarPILOT should generate a field layout and display results.
+3. Click **Generate new layout**.
