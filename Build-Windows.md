@@ -68,10 +68,10 @@ The repositories required to build SAM are LK, WEX, SSC, and SAM:
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
 - [[https://github.com/nrel/soltrace]]
-- [[https://github.com/mjwagner2/ssc]]  (**check out the solarpilot-develop branch**)
+- [[https://github.com/mjwagner2/ssc]]  
 - [[https://github.com/nrel/solarpilot]]
 
-The latest code is in the Develop branch of each repository. If you are contributing code, you should work from this branch. To build a specific version of SolarPILOT, you can check out a tag for that version.  
+The latest code is in the `develop` branch of each repository except for ssc, which uses the `solarpilot-develop` branch. **Make sure you check out the solarpilot-develop branch** after cloning ssc. If you are contributing code, you should work from the `develop` (or `solarpilot-develop`) branch. To build a specific version of SolarPILOT, you can check out a tag for that version.  
 
 1. Create a parent folder to store the repositories, for example `...\solarpilot_dev`.
 
@@ -125,6 +125,9 @@ SolarPILOT's build tools use Windows environment variables to determine where th
     add_subdirectory(soltrace/coretrace)
     add_subdirectory(solarpilot)
     ```
+
+Note that there can only be one file with the name'CMakelists.txt' in the build directory, so if you have used this directory for another CMake build, you will need to temporarily rename or move the other existing 'CMakelists.txt' file.
+
 2. Create a folder named `build-solarpilot` in the SolarPILOT parent folder (`...\solarpilot_dev\build-solarpilot`). You should now have a directory structure for SolarPILOT that looks like this (for our example, this would be the contents of `...\solarpilot_dev`):
 
     ```
@@ -137,7 +140,7 @@ SolarPILOT's build tools use Windows environment variables to determine where th
     CMakeLists.txt
     ```
 
-3. Open a command window, and go to the `build` folder you created above.
+3. Open a command window, and go to the `build-solarpilot` folder you created above.
 
 4. Run the following CMake command:
 
@@ -145,24 +148,24 @@ SolarPILOT's build tools use Windows environment variables to determine where th
 cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_tools=1 .. 
 ```
 
-When CMake finishes, you should see `...\build\solarpilot_ui.sln` file, with supporting files and a folder for each SolarPILOT repository in the build folder.
+When CMake finishes, you should see `...\build-solarpilot\solarpilot_ui.sln` file, with supporting files and a folder for each SolarPILOT repository in the build-solarpilot folder.
 
 If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
 If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC, coretrace, or SAM repositories, go to the `...\solarpilot_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
 
 ```
-rmdir /Q/S build
-mkdir build
-cd build
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_api=1 .. 
+rmdir /Q/S build-solarpilot
+mkdir build-solarpilot
+cd build-solarpilot
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_tools=1 .. 
 ```
 
 5. (Optional, but recommended): [Add an .editorconfig file](https://github.com/NREL/SAM/wiki/Code-Formatting-Using-Visual-Studio) to the ...\solarpilot_dev folder to ensure your code is formatted consistently with project standards.
 
 ## 8. Build SAM
 
-1. Start VS 2019 and open the `...\build\solarpilot_ui.sln` solution file.
+1. Start VS 2019 and open the `...\build-solarpilot\solarpilot_ui.sln` solution file.
 
 2. On the **Build** menu, click **Batch Build** and then **Select All**.
 
@@ -172,7 +175,7 @@ cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DC
 > 
 > * The executable files and libraries required to run SolarPILOT are in `...solarpilot_dev\solarpilot\deploy\x64`, not in the build folder.
 > 
-> * The files for LK, WEX, coretrace, and SSC are in the `...solarpilot_dev\build-solarpilot` folders for each repository, for example `solarpilot_dev\build\lk\Release`.
+> * The files for LK, WEX, coretrace, and SSC are in the `...solarpilot_dev\build-solarpilot` folders for each repository, for example `solarpilot_dev\build-solarpilot\lk\Release`.
 > 
 > * LK, WEX, SSC, coretrace, and SolarPILOT each have their own repository in GitHub.com, so changes should be committed to each repository.
 
