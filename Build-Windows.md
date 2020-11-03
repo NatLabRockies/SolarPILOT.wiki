@@ -63,7 +63,7 @@ When the installation finishes, verify that CMake was added to the Windows syste
 
 ## 4. Clone SolarPILOT Code Repositories
 
-The repositories required to build SAM are LK, WEX, SSC, and SAM:
+The repositories required to build SolarPILOT are LK, WEX, SSC, SolTrace, and SolarPILOT:
 
 - [[https://github.com/nrel/lk]]
 - [[https://github.com/nrel/wex]]
@@ -154,7 +154,7 @@ When CMake finishes, you should see `...\build-solarpilot\solarpilot_ui.sln` fil
 
 If you get build errors about missing files, check the environment variables to makes sure they are correctly named and point to the correct folders.
 
-If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC, coretrace, or SAM repositories, go to the `...\solarpilot_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
+If you are running CMake to generate a new solution file after creating or removing .cpp files from the LK, WEX, SSC, coretrace, or SolarPILOT repositories, go to the `...\solarpilot_dev` folder, and use the following commands from a command window or batch (.bat) file to clean up before running CMake:
 
 ```
 rmdir /Q/S build-solarpilot
