@@ -5,6 +5,8 @@
 * Building SolarPILOT
   * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   * [Linux](https://github.com/NREL/SolarPILOT/wiki/build-linux)
+* Building CoPILOT API
+  * [Windows](https://github.com/NREL/SolarPILOT/wiki/build-copilot-windows)
 * [Software Dependencies](https://github.com/NREL/SolarPILOT/wiki/Software-Dependencies)
 * Contributing
   * [Contribution policy](https://github.com/NREL/SolarPILOT/wiki/Contribution-Policy)
