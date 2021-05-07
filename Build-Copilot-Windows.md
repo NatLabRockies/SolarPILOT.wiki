@@ -4,9 +4,8 @@ These instructions are for setting up your computer to build the Windows version
 
 ## Overall Steps
 
-0. Follow steps 1-3 in the [SolarPILOT Windows build instructions](https://github.com/NREL/SolarPILOT/wiki/build-windows)
+0. Follow steps 1 and 3 in the [SolarPILOT Windows build instructions](https://github.com/NREL/SolarPILOT/wiki/build-windows)
   > 1. Download and install Visual Studio Community 2019.
-  > 2. Download and build wxWidgets 3.1.1.
   > 3. Download and install CMake 3.16.
 
 4. Clone CoPILOT code repositories.
