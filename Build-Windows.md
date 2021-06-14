@@ -147,7 +147,7 @@ Note that there can only be one file with the name'CMakelists.txt' in the build 
 4. Run the following CMake command:
 
 ```
-cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -Dskip_tools=1 .. 
+cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAM_SKIP_TOOLS=1 .. 
 ```
 
 When CMake finishes, you should see `...\build-solarpilot\solarpilot_ui.sln` file, with supporting files and a folder for each SolarPILOT repository in the build-solarpilot folder.
